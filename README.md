@@ -131,8 +131,7 @@ minikube image build <каталог с докерфайлом>–t <назва�
 <img width="872" height="344" alt="Снимок33" src="https://github.com/user-attachments/assets/07d8b797-1ad7-4fd7-9290-f3c1233767e4" />
 
 Проверка
-
-
+<img width="895" height="400" alt="Снимок34" src="https://github.com/user-attachments/assets/0fac7604-f01e-4059-b6aa-b04906acf068" />
 
 Сохраняем манифесты в github
 <img width="727" height="539" alt="Снимок35" src="https://github.com/user-attachments/assets/18e21fd6-e318-4acb-a30a-036db6d0c216" />
@@ -165,16 +164,63 @@ master.
 <img width="554" height="380" alt="Снимок41" src="https://github.com/user-attachments/assets/ffa45ace-5f70-48ca-8536-4e72eeb63ca3" />
 
 Видим, что пайплайн успешно положил новый образ в докерхаб  
-
-
+<img width="873" height="582" alt="Снимок43" src="https://github.com/user-attachments/assets/a7b08325-2108-4868-8544-280d0dea4faa" />
 
 Continuous Deployment:  
 ArgoCD– инструмент непрерывной доставки в парадигме GitOps  
 ArgoCD имеет свой CLI и работает декларативно через yml, также имеет WebUI  
 
-Устанавливаем ArgoCD  
+Устанавливаем ArgoCD
 создаем отдельное пространство имён  
 скачиваем и устанавливаем всё из манифеста  
- 
+<img width="887" height="318" alt="Снимок44" src="https://github.com/user-attachments/assets/7e285739-c784-446e-a4f5-11e0f2001362" />
 
 Подождать, пока все модули ArgoCD станут READY 1/1  
+<img width="738" height="182" alt="Снимок45" src="https://github.com/user-attachments/assets/299ebb69-9b56-4c2c-87ce-026c800ae069" />
+
+ Вытаскиваем стартовый админский пароль– он поторебуется для входа в интерфейс
+ <img width="860" height="72" alt="Снимок46" src="https://github.com/user-attachments/assets/896149e8-57b3-42b4-a52d-6b3f333e38e7" />
+
+Пробрасываем api-сервис ArgoCD наружу
+<img width="856" height="43" alt="Снимок48" src="https://github.com/user-attachments/assets/36b9641d-8f74-45c0-8f84-dfb77cf5a5f2" />
+<img width="858" height="447" alt="Снимок47" src="https://github.com/user-attachments/assets/db1d82fb-c850-4b2a-a2a1-158383492b20" />
+
+Используем имя admin и пароль с предыдущего шага
+<img width="826" height="995" alt="Снимок49" src="https://github.com/user-attachments/assets/5d173d19-fedc-4e78-8d7f-5aa37104025b" />
+<img width="790" height="898" alt="Снимок50" src="https://github.com/user-attachments/assets/b28f371f-c302-49ff-a135-3a852935603a" />
+
+Сгенерируем ключевую пару и(или) возьмем с вм приватный ключ
+У этого ключа должен быть доступ до репо github
+<img width="723" height="48" alt="Снимок51" src="https://github.com/user-attachments/assets/26660f15-f8e8-4ee0-b7ea-811b522d1761" />
+
+Подключаем к ArgoCD наш GitHub репо с использованием приватного ключа
+<img width="808" height="931" alt="Снимок52" src="https://github.com/user-attachments/assets/3af354a8-e5bb-4de3-99be-77cd340e3add" />
+<img width="1421" height="338" alt="Снимок53" src="https://github.com/user-attachments/assets/16ad408e-49c9-49b8-8167-599371e5d12b" />
+
+Подключаем манифесты приложения для контроля состояния
+Выбираем репо, указываем ветку для отслеживания и путь к манифестам
+Указываем реквизиты кластера k8s и пространство имен
+<img width="791" height="942" alt="Снимок54" src="https://github.com/user-attachments/assets/0977c2c0-93fd-454c-9416-196338ddd92a" />
+<img width="768" height="932" alt="Снимок55" src="https://github.com/user-attachments/assets/a6c4d02c-48b2-43be-8539-9a3f76bbeac0" />
+
+Приложение установлено на контроль ArgoCD
+<img width="760" height="613" alt="Снимок56" src="https://github.com/user-attachments/assets/045dc95a-06f0-4ffe-9689-b38db0bdb7c3" />
+<img width="1483" height="822" alt="Снимок57" src="https://github.com/user-attachments/assets/befe71f8-00fc-4c23-b180-31d521984914" />
+
+Проверка
+1. Изменяем приложение- добавляем индексный файл (echo «Hello, v2» > index.html)- правим докерфайл
+<img width="801" height="537" alt="Снимок58" src="https://github.com/user-attachments/assets/ba59b8a6-4ed2-478f-8c00-88273d3956d6" />
+
+2. Сохраняем изменение в ветке dev
+На стороне Github открывает Pull Request
+<img width="1150" height="254" alt="Снимок59" src="https://github.com/user-attachments/assets/9baaa0cd-1fc5-4239-9366-41450c563a57" />
+
+Проводим «код ревью» и после успешных тестов проводим Merge
+<img width="1157" height="839" alt="Снимок60" src="https://github.com/user-attachments/assets/99bb8ac2-09e2-4ae5-9535-26da7f32de3a" />
+
+На ветке master сработает пайплайн на релиз, новый образ будет
+отправлен на DockerHub, манифест будет пропатчен
+<img width="1361" height="619" alt="Снимок61" src="https://github.com/user-attachments/assets/ab8f715c-07d7-44ea-93fe-aaa544f314a0" />
+
+ArgoCD подхватит изменения манифеста и синхронизирует состояние в k8s
+
