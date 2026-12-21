@@ -18,23 +18,23 @@
 Создаем репозиторий для приложения
 <img width="745" height="559" alt="Снимок2" src="https://github.com/user-attachments/assets/2d291696-7869-4f03-a2a7-a79a52a74518" />
 
-Клонируем репо с гитхаба
+Клонируем репо с гитхаба  
 <img width="768" height="307" alt="Снимок3" src="https://github.com/user-attachments/assets/fa541a89-2442-4178-87b4-8562901b06a8" />
 
-Будущая структура каталогов
+Будущая структура каталогов  
 <img width="410" height="220" alt="Снимок4" src="https://github.com/user-attachments/assets/baccbfc1-871b-439b-b8e0-5676a3294bce" />
 
-Приложение server/application.py
+Приложение server/application.py  
 <img width="674" height="467" alt="Снимок5" src="https://github.com/user-attachments/assets/1db8a811-eb39-4607-8431-9b762b7be0d5" />
 
 
-Юнит-тесты (это пишет сам разработчик)
+Юнит-тесты (это пишет сам разработчик)  
 <img width="556" height="302" alt="Снимок6" src="https://github.com/user-attachments/assets/b570b773-9322-4ac0-ad6c-485a916f76bf" />
 
-Файл с зависимостями для самих тестов requirements.txt
+Файл с зависимостями для самих тестов requirements.txt  
 <img width="502" height="67" alt="Снимок7" src="https://github.com/user-attachments/assets/6c44a401-9a5c-4360-878b-501d190fd502" />
 
-Файл для сборки образа dockerfile (пишет сам разработчик с помощью devops инженера)
+Файл для сборки образа dockerfile (пишет сам разработчик с помощью devops инженера)  
 <img width="657" height="473" alt="Снимок8" src="https://github.com/user-attachments/assets/072b360d-b788-4ccc-bf46-db3e44d8542f" />
 
 Проверяем, что всё пушится в гитхаб  
@@ -79,17 +79,17 @@ git push
 Тестовый сценарий–посмотреть как работает runner на стороне GitHub
 <img width="653" height="412" alt="Снимок18" src="https://github.com/user-attachments/assets/634d69f8-48cf-476d-9fcc-5a186c685a9f" />
 
-Добавьте сценарии CI в гит
+Добавьте сценарии CI в гит  
 <img width="758" height="376" alt="Снимок19" src="https://github.com/user-attachments/assets/33a8c51b-80a0-4140-bd4b-ffc02c20a38f" />
 <img width="870" height="823" alt="Снимок20" src="https://github.com/user-attachments/assets/7c7603cc-dffb-4364-9be7-a752e0818b9a" />
 
 Боевой сценарий– линтер > юнит-тесты > интеграционный тест .github/workflows/cicd.yml (это пишет devops-инженер)  
 <img width="967" height="801" alt="Снимок21" src="https://github.com/user-attachments/assets/2981c268-de1e-41d6-b629-b08c6178a4a7" />
 
-Добавляем новый сценарий в гит
+Добавляем новый сценарий в гит  
 <img width="728" height="520" alt="Снимок22" src="https://github.com/user-attachments/assets/4db6a334-1328-4bbd-a6c3-a2112f72784e" />
 
-Проверяем как отрабатывает новый сценарий
+Проверяем как отрабатывает новый сценарий  
 <img width="582" height="447" alt="Снимок23" src="https://github.com/user-attachments/assets/b8bc4601-bb8b-483f-93e1-81719df1bc45" />
 <img width="880" height="650" alt="Снимок24" src="https://github.com/user-attachments/assets/d8e94898-a33a-4b17-bcba-29cc237d4a92" />
 
@@ -115,7 +115,7 @@ Continuous Delivery:
 <img width="713" height="494" alt="Снимок29" src="https://github.com/user-attachments/assets/c1a8d5f5-413f-4d36-903e-57b955c79b82" />
 
 
-Cоздаем K8s манифест
+Cоздаем K8s манифест  
 <img width="583" height="869" alt="Снимок30" src="https://github.com/user-attachments/assets/ef36cf32-69af-4a5f-a2cf-dbe7888cccbb" />
 
 
@@ -130,10 +130,10 @@ Cоздаем K8s манифест
 minikube image build <каталог с докерфайлом>–t <название образа>  
 <img width="872" height="344" alt="Снимок33" src="https://github.com/user-attachments/assets/07d8b797-1ad7-4fd7-9290-f3c1233767e4" />
 
-Проверка
+Проверка  
 <img width="895" height="400" alt="Снимок34" src="https://github.com/user-attachments/assets/0fac7604-f01e-4059-b6aa-b04906acf068" />
 
-Сохраняем манифесты в github
+Сохраняем манифесты в github  
 <img width="727" height="539" alt="Снимок35" src="https://github.com/user-attachments/assets/18e21fd6-e318-4acb-a30a-036db6d0c216" />
 
 
@@ -223,4 +223,6 @@ ArgoCD имеет свой CLI и работает декларативно че
 <img width="1361" height="619" alt="Снимок61" src="https://github.com/user-attachments/assets/ab8f715c-07d7-44ea-93fe-aaa544f314a0" />
 
 ArgoCD подхватит изменения манифеста и синхронизирует состояние в k8s
+<img width="497" height="54" alt="Снимок63" src="https://github.com/user-attachments/assets/fe0b7e82-f00b-449c-b352-4bcc67a80f7d" />
+<img width="1453" height="617" alt="Снимок62" src="https://github.com/user-attachments/assets/1fec012b-fa5d-47d4-bac3-a5ff85650b77" />
 
