@@ -1,5 +1,3 @@
-<img width="804" height="267" alt="Снимок1" src="https://github.com/user-attachments/assets/20c3d9e1-873b-44f6-8dc9-59f33a21389e" /># Devops_L11
-
 # Практика: Создаем Cloud-native приложение для экспериментов  
 1. Создаем само приложение  
 2. Создаем юнит тесты для приложения  
@@ -16,9 +14,8 @@
 <img width="804" height="267" alt="Снимок1" src="https://github.com/user-attachments/assets/11148b68-f715-4a84-9722-7f0eb9981f85" />
 
 Создаем репозиторий для приложения
-![Uploading Снимок2.PNG…]()
 
 
 Клонируем репо с гитхаба
-![Uploading Снимок3.PNG…]()
 
+Будущая структура каталогов
